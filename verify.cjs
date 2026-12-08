@@ -68,7 +68,8 @@ ok(!/speechSynthesis/.test(app + html), "ingen talsyntes i koden");
 ok(html.indexOf("ljud/lines.js") < html.indexOf("ljud/rosten.js"), "lines.js före rosten.js");
 ok(html.includes("kotten.js"), "kodsnutten finns");
 ok(html.includes('lang="sv"'), "lang=sv");
-ok(!/https?:\/\/(?!www\.skolappar\.org)/.test(html.replace(/https:\/\/www\.skolappar\.org/g, "")), "inga andra externa länkar");
+const lankar = [...html.matchAll(/<a\s[^>]*href="([^"]+)"/g)].map(m => m[1]);
+ok(lankar.filter(h => !h.startsWith("#") && !h.startsWith("./")).length === 0, "inga länkar ut: " + lankar.join(","));
 ok(fs.existsSync("./public/kort.png"), "kort.png finns");
 ["icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-48.png", "site.webmanifest"].forEach(f =>
   ok(fs.existsSync("./public/" + f), "saknar " + f));
